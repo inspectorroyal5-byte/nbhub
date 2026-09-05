@@ -1,0 +1,31 @@
+<% var pageTitle = video ? 'Edit video' : 'Upload video' %>
+<%- include('../partials/admin_header', {pageTitle: pageTitle, active: 'videos'}) %>
+
+<h2 style="margin-bottom:22px"><%= pageTitle %></h2>
+
+<form action="<%= video ? '/admin/videos/' + video.id + '/edit' : '/admin/videos/new' %>" method="POST" enctype="multipart/form-data" style="max-width:520px">
+  <div class="field">
+    <label>Title</label>
+    <input type="text" name="title" value="<%= video ? video.title : '' %>" required>
+  </div>
+  <div class="field">
+    <label>Description</label>
+    <textarea name="description"><%= video ? video.description : '' %></textarea>
+  </div>
+  <div class="field">
+    <label>Category</label>
+    <input type="text" name="category" value="<%= video ? video.category : 'General' %>">
+  </div>
+  <div class="field">
+    <label>Video file <%= video ? '(leave empty to keep current file)' : '' %></label>
+    <input type="file" name="video" accept="video/*" <%= video ? '' : 'required' %>>
+  </div>
+  <div class="field">
+    <label>Thumbnail image <%= video ? '(leave empty to keep current thumbnail)' : '' %></label>
+    <input type="file" name="thumbnail" accept="image/*">
+  </div>
+  <button class="btn btn-gold" type="submit"><%= video ? 'Save changes' : 'Upload video' %></button>
+  <a class="btn btn-outline" href="/admin/videos">Cancel</a>
+</form>
+
+<%- include('../partials/admin_footer') %>
