@@ -11,6 +11,10 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 
 const { readDb, writeDb, id, ensureDb } = require('./db');
+   ['uploads/videos', 'uploads/thumbnails', 'uploads/graphics'].forEach(dir => {
+     const full = path.join(__dirname, dir);
+     if (!fs.existsSync(full)) fs.mkdirSync(full, { recursive: true });
+   });
 const { currentUser, requireLogin, requirePaid, requireAdmin } = require('./middleware');
 
 ensureDb();
