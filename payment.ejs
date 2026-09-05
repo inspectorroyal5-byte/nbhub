@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<div class="auth-wrap">
+  <div class="form-card">
+    <h2 style="margin-bottom:4px">Unlock full access</h2>
+    <p style="margin-bottom:6px"><%= settings.paymentInstructions %></p>
+    <p style="margin-bottom:24px; color:#F2B134; font-weight:600; font-size:1.1rem">
+      Send <%= settings.price %> <%= settings.currency %> to <%= settings.momoNumber %> (<%= settings.momoName %>)
+    </p>
+
+    <% if (pending) { %>
+      <div class="flash success">
+        Your payment (ref: <%= pending.transactionRef %>) is awaiting admin approval. This usually doesn't take long.
+      </div>
+    <% } %>
+
+    <form action="/payment" method="POST">
+      <div class="field">
+        <label>Payment method</label>
+        <select name="method" required>
+          <option value="MTN Mobile Money">MTN Mobile Money</option>
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="Bank transfer">Bank transfer</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Phone number used</label>
+        <input type="text" name="phone" placeholder="07XXXXXXXX">
+      </div>
+      <div class="field">
+        <label>Transaction ID / reference (from your confirmation SMS)</label>
+        <input type="text" name="transactionRef" required>
+      </div>
+      <button class="btn btn-gold btn-block" type="submit">Submit payment for approval</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

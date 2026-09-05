@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="section" style="padding-top:36px">
+  <div class="section-head">
+    <h2><%= q ? ('Results for "' + q + '"') : 'Search' %></h2>
+  </div>
+  <% if (q && results.length) { %>
+    <div class="grid">
+      <% results.forEach(function(v){ %><%- include('partials/video_card', {v: v}) %><% }) %>
+    </div>
+  <% } else if (q) { %>
+    <div class="empty-state">No videos matched "<%= q %>".</div>
+  <% } else { %>
+    <div class="empty-state">Type something in the search bar above.</div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

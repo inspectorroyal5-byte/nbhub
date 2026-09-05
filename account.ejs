@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<section class="section" style="padding-top:36px; max-width:640px">
+  <h2>My account</h2>
+  <p><strong style="color:#F5F3EE"><%= user.name %></strong> — <%= user.email %></p>
+  <p>Access status:
+    <span class="badge-status <%= user.paymentStatus === 'paid' ? 'paid' : 'unpaid' %>">
+      <%= user.paymentStatus === 'paid' ? 'Full access' : (user.paymentStatus === 'pending' ? 'Payment pending approval' : 'Not paid yet') %>
+    </span>
+  </p>
+  <p>Videos watched: <%= watchedCount %></p>
+
+  <% if (user.paymentStatus !== 'paid') { %>
+    <a href="/payment" class="btn btn-gold" style="margin:12px 0 28px">Go to payment</a>
+  <% } %>
+
+  <h3 style="margin-top:32px">Payment history</h3>
+  <% if (myPayments.length) { %>
+    <table>
+      <thead><tr><th>Date</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead>
+      <tbody>
+        <% myPayments.forEach(function(p){ %>
+          <tr>
+            <td><%= new Date(p.createdAt).toLocaleDateString() %></td>
+            <td><%= p.method %></td>
+            <td><%= p.transactionRef %></td>
+            <td><%= p.status %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="empty-state">No payments submitted yet.</div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
