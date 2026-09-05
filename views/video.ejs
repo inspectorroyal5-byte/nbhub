@@ -1,0 +1,75 @@
+<%- include('partials/header', {pageTitle: video.title}) %>
+
+<section class="video-layout">
+  <div>
+    <% if (canWatch) { %>
+      <div class="player">
+        <video controls poster="<%= video.thumbnail ? '/uploads/thumbnails/' + video.thumbnail : '' %>">
+          <source src="/uploads/videos/<%= video.filename %>">
+          Your browser does not support video playback.
+        </video>
+      </div>
+
+      <div class="action-row">
+        <form action="/video/<%= video.id %>/like" method="POST">
+          <button class="action-btn <%= liked ? 'active' : '' %>" type="submit">
+            <%= liked ? '♥ Liked' : '♡ Like' %> (<%= (video.likedBy || []).length %>)
+          </button>
+        </form>
+        <button class="action-btn" id="shareBtn" data-video-id="<%= video.id %>" type="button">
+          <span id="shareLabel">↗ Share</span> (<span id="shareCount"><%= video.shares || 0 %></span>)
+        </button>
+        <a class="action-btn" href="/video/<%= video.id %>/download">⬇ Download</a>
+      </div>
+
+      <h1 style="font-size:1.5rem; margin-top:20px"><%= video.title %></h1>
+      <p style="margin-bottom:4px"><%= video.views || 0 %> views · <%= video.category %></p>
+      <p><%= video.description %></p>
+    <% } else { %>
+      <div class="thumb" style="aspect-ratio:16/9; border-radius:12px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border)">
+        <% if (video.thumbnail) { %><img src="/uploads/thumbnails/<%= video.thumbnail %>" alt=""><% } %>
+      </div>
+      <h1 style="font-size:1.5rem"><%= video.title %></h1>
+      <p><%= video.description %></p>
+      <div class="paywall">
+        <h3>This video is for members only</h3>
+        <p style="margin-bottom:20px">
+          <% if (!user) { %>
+            Log in and complete a one-time payment of <%= settings.price %> <%= settings.currency %> to watch, like, comment, share and download videos.
+          <% } else { %>
+            Complete your payment of <%= settings.price %> <%= settings.currency %> to unlock this video and the full library.
+          <% } %>
+        </p>
+        <% if (!user) { %>
+          <a class="btn btn-gold" href="/register">Get access</a>
+        <% } else { %>
+          <a class="btn btn-gold" href="/payment">Complete payment</a>
+        <% } %>
+      </div>
+    <% } %>
+
+    <% if (canWatch) { %>
+      <h3 class="sidebar-heading" style="margin-top:36px">Comments (<%= comments.length %>)</h3>
+      <form action="/video/<%= video.id %>/comment" method="POST" style="margin-bottom:24px">
+        <div class="field">
+          <textarea name="content" placeholder="Add a comment..." required></textarea>
+        </div>
+        <button class="btn btn-gold" type="submit">Post comment</button>
+      </form>
+      <% comments.forEach(function(c){ %>
+        <div class="comment">
+          <span class="who"><%= c.userName %></span>
+          <span class="when"><%= new Date(c.createdAt).toLocaleString() %></span>
+          <p style="margin-top:6px; color:#F5F3EE"><%= c.content %></p>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <aside>
+    <h3 class="sidebar-heading">About <%= settings.siteName %></h3>
+    <p><%= settings.tagline %></p>
+  </aside>
+</section>
+
+<%- include('partials/footer') %>
