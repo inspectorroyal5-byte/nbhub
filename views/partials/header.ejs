@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' + settings.siteName : settings.siteName %></title>
+  <link rel="icon" href="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/">
+        <img src="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>" alt="<%= settings.siteName %> logo">
+        <span><%= settings.siteName %></span>
+      </a>
+      <form class="search-form" action="/search" method="GET">
+        <input type="text" name="q" placeholder="Search videos..." value="<%= typeof q !== 'undefined' ? q : '' %>">
+      </form>
+      <nav class="nav-links">
+        <% if (user) { %>
+          <% if (user.role === 'admin') { %>
+            <a href="/admin">Admin Panel</a>
+          <% } else { %>
+            <span class="badge-status <%= user.paymentStatus === 'paid' ? 'paid' : 'unpaid' %>">
+              <%= user.paymentStatus === 'paid' ? 'Full access' : (user.paymentStatus === 'pending' ? 'Payment pending' : 'Not paid') %>
+            </span>
+            <a href="/account">Account</a>
+          <% } %>
+          <a href="/logout">Log out</a>
+        <% } else { %>
+          <a href="/login">Log in</a>
+          <a href="/register" class="pill pill-gold">Get access</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <% if (typeof success !== 'undefined' && success.length) { %>
+        <% success.forEach(function(m){ %><div class="flash success"><%= m %></div><% }) %>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error.length) { %>
+        <% error.forEach(function(m){ %><div class="flash error"><%= m %></div><% }) %>
+      <% } %>
