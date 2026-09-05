@@ -1,0 +1,12 @@
+<a class="card" href="/video/<%= v.id %>">
+  <div class="thumb">
+    <% if (v.thumbnail) { %>
+      <img src="/uploads/thumbnails/<%= v.thumbnail %>" alt="<%= v.title %>">
+    <% } %>
+    <span class="views-tag"><%= v.views || 0 %> views</span>
+  </div>
+  <div class="body">
+    <h3><%= v.title %></h3>
+    <div class="meta"><%= v.category || 'General' %></div>
+  </div>
+</a>
