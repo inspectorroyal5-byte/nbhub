@@ -1,0 +1,52 @@
+<%- include('../partials/admin_header', {pageTitle: 'Settings', active: 'settings'}) %>
+
+<h2 style="margin-bottom:22px">Site settings</h2>
+
+<form action="/admin/settings" method="POST" style="max-width:520px; margin-bottom:48px">
+  <div class="field">
+    <label>Site name</label>
+    <input type="text" name="siteName" value="<%= settings.siteName %>">
+  </div>
+  <div class="field">
+    <label>Tagline (shown on homepage)</label>
+    <input type="text" name="tagline" value="<%= settings.tagline %>">
+  </div>
+  <div class="field">
+    <label>Price</label>
+    <input type="number" name="price" value="<%= settings.price %>">
+  </div>
+  <div class="field">
+    <label>Currency</label>
+    <input type="text" name="currency" value="<%= settings.currency %>">
+  </div>
+  <div class="field">
+    <label>Payment instructions</label>
+    <textarea name="paymentInstructions"><%= settings.paymentInstructions %></textarea>
+  </div>
+  <div class="field">
+    <label>Mobile money number</label>
+    <input type="text" name="momoNumber" value="<%= settings.momoNumber %>">
+  </div>
+  <div class="field">
+    <label>Mobile money account name</label>
+    <input type="text" name="momoName" value="<%= settings.momoName %>">
+  </div>
+  <button class="btn btn-gold" type="submit">Save settings</button>
+</form>
+
+<h2 style="margin-bottom:22px">Graphics</h2>
+<form action="/admin/settings/graphics" method="POST" enctype="multipart/form-data" style="max-width:520px">
+  <div class="field">
+    <label>Logo (square image, shown in header)</label>
+    <input type="file" name="logo" accept="image/*">
+    <% if (settings.logo) { %><img class="thumb-mini" style="width:48px;height:48px;margin-top:8px" src="/uploads/graphics/<%= settings.logo %>"><% } %>
+  </div>
+  <div class="field">
+    <label>Homepage hero image</label>
+    <input type="file" name="banner" accept="image/*">
+    <% if (settings.banner) { %><img class="thumb-mini" style="width:120px;height:68px;margin-top:8px" src="/uploads/graphics/<%= settings.banner %>"><% } %>
+  </div>
+  <button class="btn btn-gold" type="submit">Upload graphics</button>
+</form>
+
+<%- include('../partials/admin_footer') %>
