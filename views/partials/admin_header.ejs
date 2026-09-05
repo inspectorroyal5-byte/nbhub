@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> — <%= settings.siteName %> Admin</title>
+  <link rel="icon" href="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/admin">
+        <img src="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>" alt="logo">
+        <span><%= settings.siteName %> Admin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">View site</a>
+        <a href="/logout">Log out</a>
+      </nav>
+    </div>
+  </header>
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a href="/admin" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+      <a href="/admin/videos" class="<%= active === 'videos' ? 'active' : '' %>">Videos</a>
+      <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>">Users</a>
+      <a href="/admin/payments" class="<%= active === 'payments' ? 'active' : '' %>">Payments</a>
+      <a href="/admin/settings" class="<%= active === 'settings' ? 'active' : '' %>">Settings & graphics</a>
+    </aside>
+    <div class="admin-main">
+      <% if (typeof success !== 'undefined' && success.length) { %>
+        <% success.forEach(function(m){ %><div class="flash success"><%= m %></div><% }) %>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error.length) { %>
+        <% error.forEach(function(m){ %><div class="flash error"><%= m %></div><% }) %>
+      <% } %>
