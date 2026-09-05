@@ -1,0 +1,49 @@
+<%- include('../partials/admin_header', {pageTitle: 'Users', active: 'users'}) %>
+
+<h2 style="margin-bottom:22px">Users</h2>
+
+<% if (users.length) { %>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Access</th><th>Watched</th><th>Likes</th><th>Comments</th><th>Joined</th><th></th></tr></thead>
+  <tbody>
+    <% users.forEach(function(u){ %>
+    <tr>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+      <td>
+        <span class="status-dot <%= u.status === 'blocked' ? 'blocked' : 'paid' %>"></span>
+        <%= u.status === 'blocked' ? 'Blocked' : 'Active' %>
+      </td>
+      <td>
+        <span class="status-dot <%= u.paymentStatus %>"></span>
+        <%= u.paymentStatus === 'paid' ? 'Paid' : (u.paymentStatus === 'pending' ? 'Pending' : 'Unpaid') %>
+      </td>
+      <td><%= u.videosWatched %></td>
+      <td><%= u.likesGiven %></td>
+      <td><%= u.commentsPosted %></td>
+      <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+      <td class="table-actions">
+        <% if (u.paymentStatus === 'pending') { %>
+          <form action="/admin/users/<%= u.id %>/approve-payment" method="POST">
+            <button class="btn btn-gold btn-sm" type="submit">Approve</button>
+          </form>
+        <% } %>
+        <% if (u.status === 'blocked') { %>
+          <form action="/admin/users/<%= u.id %>/unblock" method="POST">
+            <button class="btn btn-outline btn-sm" type="submit">Unblock</button>
+          </form>
+        <% } else { %>
+          <form action="/admin/users/<%= u.id %>/block" method="POST" onsubmit="return confirm('Block this user?')">
+            <button class="btn btn-danger btn-sm" type="submit">Block</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } else { %>
+  <div class="empty-state">No users have registered yet.</div>
+<% } %>
+
+<%- include('../partials/admin_footer') %>
