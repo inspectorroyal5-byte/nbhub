@@ -1,0 +1,38 @@
+<%- include('../partials/admin_header', {pageTitle: 'Payments', active: 'payments'}) %>
+
+<h2 style="margin-bottom:22px">Payments</h2>
+
+<% if (payments.length) { %>
+<table>
+  <thead><tr><th>Date</th><th>User</th><th>Method</th><th>Reference</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    <% payments.forEach(function(p){ %>
+    <tr>
+      <td><%= new Date(p.createdAt).toLocaleDateString() %></td>
+      <td><%= p.user ? p.user.name : 'Unknown' %><br><span style="color:var(--text-muted); font-size:.78rem"><%= p.user ? p.user.email : '' %></span></td>
+      <td><%= p.method %></td>
+      <td><%= p.transactionRef %></td>
+      <td><%= p.amount %> <%= p.currency %></td>
+      <td>
+        <span class="status-dot <%= p.status === 'approved' ? 'paid' : (p.status === 'pending' ? 'pending' : 'blocked') %>"></span>
+        <%= p.status %>
+      </td>
+      <td class="table-actions">
+        <% if (p.status === 'pending') { %>
+          <form action="/admin/payments/<%= p.id %>/approve" method="POST">
+            <button class="btn btn-gold btn-sm" type="submit">Approve</button>
+          </form>
+          <form action="/admin/payments/<%= p.id %>/reject" method="POST">
+            <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } else { %>
+  <div class="empty-state">No payments submitted yet.</div>
+<% } %>
+
+<%- include('../partials/admin_footer') %>
