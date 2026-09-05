@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div>
+    <h1><%= settings.tagline %></h1>
+    <p class="lead">Watch original videos from <%= settings.siteName %>. Register, complete your payment, and get instant access to the full library — likes, comments, downloads and more.</p>
+    <div class="hero-actions">
+      <% if (!user) { %>
+        <a href="/register" class="btn btn-gold">Get access — <%= settings.price %> <%= settings.currency %></a>
+        <a href="/login" class="btn btn-outline">Log in</a>
+      <% } else if (user.paymentStatus !== 'paid') { %>
+        <a href="/payment" class="btn btn-gold">Complete your payment</a>
+      <% } else { %>
+        <a href="#popular" class="btn btn-gold">Start watching</a>
+      <% } %>
+    </div>
+  </div>
+  <div class="hero-card">
+    <% if (popular[0] && popular[0].thumbnail) { %>
+      <img src="/uploads/thumbnails/<%= popular[0].thumbnail %>" alt="<%= popular[0].title %>">
+    <% } %>
+    <div class="play-badge"><span>▶</span></div>
+  </div>
+</section>
+
+<section class="section" id="popular">
+  <div class="section-head">
+    <h2>Most popular</h2>
+  </div>
+  <% if (popular.length) { %>
+    <div class="grid">
+      <% popular.forEach(function(v){ %><%- include('partials/video_card', {v: v}) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">No videos yet. Check back soon.</div>
+  <% } %>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Newest uploads</h2>
+  </div>
+  <% if (newest.length) { %>
+    <div class="grid">
+      <% newest.forEach(function(v){ %><%- include('partials/video_card', {v: v}) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">No videos yet. Check back soon.</div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
