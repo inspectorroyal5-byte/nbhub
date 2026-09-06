@@ -16,8 +16,8 @@
     </div>
   </div>
   <div class="hero-card">
-    <% if (popular[0] && popular[0].thumbnail) { %>
-      <img src="/uploads/thumbnails/<%= popular[0].thumbnail %>" alt="<%= popular[0].title %>">
+       <% if (popular[0] && popular[0].thumbnailUrl) { %>
+      <img src="<%= popular[0].thumbnailUrl %>" alt="<%= popular[0].title %>">
     <% } %>
     <div class="play-badge"><span>▶</span></div>
   </div>
