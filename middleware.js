@@ -2,19 +2,23 @@
 const { readDb } = require('./db');
 
 // Attaches the logged-in user (if any) to req.user on every request.
-function currentUser(req, res, next) {
-  if (req.session && req.session.userId) {
-    const db = readDb();
-    const user = db.users.find(u => u.id === req.session.userId);
-    if (user && user.status !== 'blocked') {
-      req.user = user;
-    } else {
-      // Account was blocked or deleted since the session was created.
-      req.session.destroy(() => {});
+async function currentUser(req, res, next) {
+  try {
+    if (req.session && req.session.userId) {
+      const db = await readDb();
+      const user = db.users.find(u => u.id === req.session.userId);
+      if (user && user.status !== 'blocked') {
+        req.user = user;
+      } else {
+        // Account was blocked or deleted since the session was created.
+        req.session.destroy(() => {});
+      }
     }
+    res.locals.user = req.user || null;
+    next();
+  } catch (err) {
+    next(err);
   }
-  res.locals.user = req.user || null;
-  next();
 }
 
 function requireLogin(req, res, next) {
