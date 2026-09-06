@@ -1,7 +1,7 @@
 <a class="card" href="/video/<%= v.id %>">
   <div class="thumb">
-    <% if (v.thumbnail) { %>
-      <img src="/uploads/thumbnails/<%= v.thumbnail %>" alt="<%= v.title %>">
+       <% if (v.thumbnailUrl) { %>
+      <img src="<%= v.thumbnailUrl %>" alt="<%= v.title %>">
     <% } %>
     <span class="views-tag"><%= v.views || 0 %> views</span>
   </div>
