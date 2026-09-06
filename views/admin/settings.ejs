@@ -39,12 +39,12 @@
   <div class="field">
     <label>Logo (square image, shown in header)</label>
     <input type="file" name="logo" accept="image/*">
-    <% if (settings.logo) { %><img class="thumb-mini" style="width:48px;height:48px;margin-top:8px" src="/uploads/graphics/<%= settings.logo %>"><% } %>
+        <% if (settings.logo) { %><img class="thumb-mini" style="width:48px;height:48px;margin-top:8px" src="<%= settings.logo %>"><% } %>
   </div>
   <div class="field">
     <label>Homepage hero image</label>
     <input type="file" name="banner" accept="image/*">
-    <% if (settings.banner) { %><img class="thumb-mini" style="width:120px;height:68px;margin-top:8px" src="/uploads/graphics/<%= settings.banner %>"><% } %>
+        <% if (settings.banner) { %><img class="thumb-mini" style="width:120px;height:68px;margin-top:8px" src="<%= settings.banner %>"><% } %>
   </div>
   <button class="btn btn-gold" type="submit">Upload graphics</button>
 </form>
