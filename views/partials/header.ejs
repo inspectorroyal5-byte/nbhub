@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' + settings.siteName : settings.siteName %></title>
-  <link rel="icon" href="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>">
+  <link rel="icon" href="<%= settings.logo ? settings.logo : '/img/logo.svg' %>">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
       <a class="brand" href="/">
-        <img src="<%= settings.logo ? '/uploads/graphics/' + settings.logo : '/img/logo.svg' %>" alt="<%= settings.siteName %> logo">
+        <img src="<%= settings.logo ? settings.logo : '/img/logo.svg' %>" alt="<%= settings.siteName %> logo">
         <span><%= settings.siteName %></span>
       </a>
       <form class="search-form" action="/search" method="GET">
