@@ -11,7 +11,7 @@
   <tbody>
     <% videos.forEach(function(v){ %>
     <tr>
-      <td><img class="thumb-mini" src="<%= v.thumbnail ? '/uploads/thumbnails/' + v.thumbnail : '' %>"></td>
+           <td><img class="thumb-mini" src="<%= v.thumbnailUrl || '' %>"></td>
       <td><%= v.title %></td>
       <td><%= v.category %></td>
       <td><%= v.views || 0 %></td>
