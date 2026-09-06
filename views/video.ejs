@@ -4,8 +4,8 @@
   <div>
     <% if (canWatch) { %>
       <div class="player">
-        <video controls poster="<%= video.thumbnail ? '/uploads/thumbnails/' + video.thumbnail : '' %>">
-          <source src="/uploads/videos/<%= video.filename %>">
+                <video controls poster="<%= video.thumbnailUrl || '' %>">
+          <source src="<%= video.videoUrl %>">
           Your browser does not support video playback.
         </video>
       </div>
@@ -19,7 +19,7 @@
         <button class="action-btn" id="shareBtn" data-video-id="<%= video.id %>" type="button">
           <span id="shareLabel">↗ Share</span> (<span id="shareCount"><%= video.shares || 0 %></span>)
         </button>
-        <a class="action-btn" href="/video/<%= video.id %>/download">⬇ Download</a>
+               <a class="action-btn" href="<%= video.videoUrl.replace('/upload/', '/upload/fl_attachment/') %>">⬇ Download</a>
       </div>
 
       <h1 style="font-size:1.5rem; margin-top:20px"><%= video.title %></h1>
@@ -27,7 +27,7 @@
       <p><%= video.description %></p>
     <% } else { %>
       <div class="thumb" style="aspect-ratio:16/9; border-radius:12px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border)">
-        <% if (video.thumbnail) { %><img src="/uploads/thumbnails/<%= video.thumbnail %>" alt=""><% } %>
+               <% if (video.thumbnailUrl) { %><img src="<%= video.thumbnailUrl %>" alt=""><% } %>
       </div>
       <h1 style="font-size:1.5rem"><%= video.title %></h1>
       <p><%= video.description %></p>
